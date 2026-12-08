@@ -1,0 +1,6 @@
+flask
+tensorflow
+pillow
+numpy
+jupyter
+ipykernel

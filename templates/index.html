@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Локальний класифікатор котів і собак</title>
+	<style>
+		:root {
+			--cream: #fff6ee;
+			--peach: #fde4d0;
+			--ginger: #e07a3d;
+			--ginger-dark: #c45c22;
+			--ink: #3b2a22;
+			--muted: #7a6156;
+			--card: #fffdfb;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+			color: var(--ink);
+			background:
+				radial-gradient(circle at 12% 18%, #ffe8d2 0 90px, transparent 91px),
+				radial-gradient(circle at 88% 8%, #f8d5b5 0 70px, transparent 71px),
+				linear-gradient(180deg, #fff8f2 0%, #f6e6d8 100%);
+			display: flex;
+			align-items: flex-start;
+			justify-content: center;
+			padding: 48px 16px 64px;
+		}
+
+		.wrap { width: 100%; max-width: 560px; text-align: center; }
+
+		.ears {
+			display: flex;
+			justify-content: center;
+			gap: 180px;
+			margin-bottom: -18px;
+			position: relative;
+			z-index: 1;
+		}
+
+		.ear {
+			width: 0;
+			height: 0;
+			border-left: 28px solid transparent;
+			border-right: 28px solid transparent;
+			border-bottom: 42px solid #f3c7a4;
+			position: relative;
+		}
+
+		.ear::after {
+			content: "";
+			position: absolute;
+			left: -14px;
+			top: 14px;
+			border-left: 14px solid transparent;
+			border-right: 14px solid transparent;
+			border-bottom: 22px solid #f7b7b0;
+		}
+
+		.card {
+			background: var(--card);
+			padding: 36px 28px 32px;
+			border-radius: 28px 28px 22px 22px;
+			box-shadow: 0 12px 32px rgba(139, 74, 32, 0.12);
+			border: 2px solid #f3d7c0;
+		}
+
+		.badge {
+			display: inline-block;
+			background: var(--peach);
+			color: var(--ginger-dark);
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			padding: 6px 12px;
+			border-radius: 999px;
+			margin-bottom: 10px;
+		}
+
+		h2 { margin: 0 0 8px; font-size: 28px; }
+		.lead { margin: 0 0 22px; color: var(--muted); }
+
+		form { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+		input[type="file"] {
+			width: 100%;
+			max-width: 360px;
+			padding: 10px;
+			background: var(--cream);
+			border: 1.5px dashed #e7b08a;
+			border-radius: 12px;
+			color: var(--ink);
+		}
+
+		button {
+			background: linear-gradient(180deg, #f08a45, var(--ginger));
+			color: #fff;
+			border: none;
+			padding: 12px 28px;
+			border-radius: 999px;
+			cursor: pointer;
+			font-size: 16px;
+			font-weight: 700;
+			box-shadow: 0 6px 0 var(--ginger-dark);
+		}
+
+		button:hover { filter: brightness(1.05); }
+		button:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--ginger-dark); }
+
+		.result-card {
+			margin-top: 22px;
+			padding: 18px;
+			background: #fff7f1;
+			border-radius: 18px;
+			border: 1px solid #f0d4bf;
+		}
+
+		img {
+			max-width: 280px;
+			max-height: 280px;
+			object-fit: cover;
+			border-radius: 50%;
+			border: 6px solid #fff;
+			box-shadow: 0 8px 18px rgba(139, 74, 32, 0.18);
+		}
+
+		.result { margin-top: 14px; font-size: 18px; font-weight: 700; }
+		.label { color: var(--ginger-dark); }
+		.error { margin-top: 12px; color: #c2410c; font-weight: 600; }
+		.paws { margin-top: 18px; letter-spacing: 8px; font-size: 18px; opacity: 0.7; }
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<div class="ears" aria-hidden="true">
+			<div class="ear"></div>
+			<div class="ear"></div>
+		</div>
+		<div class="card">
+			<div class="badge">🐱 MobileNetV2</div>
+			<h2>Кіт чи пес?</h2>
+			<p class="lead">Завантажте фото – модель підкаже, хто на знімку</p>
+
+			<form method="post" enctype="multipart/form-data">
+				<input type="file" name="file" accept=".png, .jpg, .jpeg, .webp" required>
+				<button type="submit">Мур-розпізнати</button>
+			</form>
+
+			{% if error or image_url %}
+			<div class="result-card">
+				{% if error %}
+					<div class="error">{{ error }}</div>
+				{% endif %}
+
+				{% if image_url %}
+					<img src="{{ image_url }}" alt="Завантажене зображення">
+					<div class="result">
+						Клас: <span class="label">{{ prediction }}</span><br>
+						Впевненість: {{ confidence }}%
+					</div>
+				{% endif %}
+			</div>
+			{% endif %}
+
+			<div class="paws">🐾 🐾 🐾</div>
+		</div>
+	</div>
+</body>
+</html>
